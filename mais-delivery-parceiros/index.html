@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Seja parceiro Mais Delivery Iporá</title>
+<meta name="claude:search" content="Site em 3D para lojas que querem vender pelo Mais Delivery em Iporá. Abre com um vídeo curto de uma entrega de moto, que pode ser pulado. A pessoa escreve o nome da loja e vê a fachada em 3D mudar, compara as comissões de 17% e 15%, vê o que ganha no app, tira dúvidas e chama no WhatsApp. Tem uma apresentação em 3D de 42 segundos, da loja até a casa do cliente, e um formulário rápido que abre o WhatsApp. Visual vinho, branco e amarelo. Página de captação de parceiros, landing page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Venda mais com sua loja no Mais Delivery Iporá. Pedidos em tempo real, comissão só quando vender e sem mensalidade.">
+<meta name="theme-color" content="#5a0710">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700;9..40,800&family=Rubik:wght@800;900&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+:root{--red:#c4151c;--deep:#5a0710;--yel:#ffb020;--cream:#fff3dc;--ink:#2a0509}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--deep);color:#fff;font:500 17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+/* cada seção tem sua cor e sua maquete; a tela 3D fica entre a cor e o texto */
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:1;pointer-events:none}
+section{position:relative;background:var(--bg);color:var(--fg,#fff)}
+.in{position:relative;z-index:2;max-width:1320px;margin:auto;padding:110px max(4vw,20px);min-height:100vh;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
+.in>*{pointer-events:auto}
+.in.half>*{width:min(540px,42%)}
+.full{z-index:2}
+h1,h2,h3{font-family:"DM Sans",sans-serif;margin:0;text-wrap:balance}
+h1,h2{font-weight:800;line-height:1.04;letter-spacing:-.035em;margin-bottom:22px}
+h1{font-size:clamp(38px,5.1vw,76px)}h2{font-size:clamp(32px,4vw,58px)}
+h3{font-weight:700;font-size:20px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 20px;text-wrap:pretty}
+a{color:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:12px;border:0;background:var(--yel);color:var(--ink);font:700 17px "DM Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s;width:auto!important;align-self:flex-start}
+.b:hover{background:#ffc45c}.b:active{background:#f09c00;scale:.985}
+.b.glass{gap:10px;background:#ffffff24;color:#fff;border:1.5px solid #ffffffa6;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.b.glass:hover{background:#ffffff3d}.b.glass:active{background:#ffffff2e}
+#inicio .row .b:not(.glass){box-shadow:0 10px 30px #ffb02047}
+.lnk{background:none;border:0;padding:0 4px;min-height:48px;color:inherit;font:700 17px "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.small{font-size:15px;opacity:.92}
+ul{list-style:none;margin:0;padding:0}
+.ck li{position:relative;padding:5px 0 5px 32px}.ck li::before{content:"";position:absolute;left:4px;top:13px;width:14px;height:7px;border:solid var(--ck,var(--red));border-width:0 0 4px 4px;rotate:-45deg}
+@media(max-width:860px){
+ /* a maquete fica fixa no topo e o texto passa por baixo dela */
+ #gl{z-index:3}
+ .in,.in.half{padding:42svh 0 0;min-height:0;display:block}
+ .in.half>*{width:auto}
+ .pn{padding:14px 20px 72px}
+}
+@media(min-width:861px){.pn{display:contents}.in.half>.pn>*{width:min(540px,42%);pointer-events:auto}.in.half>.pn>.b{width:auto}}
+/* textos entram em sequência quando a seção aparece */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .9s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i,0)*80ms)}
+.rv.in2{opacity:1;transform:none}
+.b{position:relative;overflow:hidden}.b::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#ffffff8c 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+@media(hover:hover){.b:hover::after{transform:translateX(110%);transition:transform .7s}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* abertura em vídeo: toca sozinha quando o link abre */
+#film{position:fixed;inset:0;z-index:20;background:#5a0710;transition:opacity .6s;overflow:hidden}
+#film video{width:100%;height:100%;object-fit:cover;display:block}
+#film.out{opacity:0;pointer-events:none}#film[hidden]{display:none}
+#skip{position:absolute;right:max(3vw,16px);top:max(3vh,16px);min-height:46px;padding:0 20px;border:0;border-radius:14px;background:#2a0509d9;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer}
+#bar{position:absolute;left:0;bottom:0;height:5px;width:100%;background:var(--yel);transform-origin:0 0;transform:scaleX(0)}
+.lock{overflow:hidden}
+</style>
+<div id="film" hidden><video muted playsinline preload="auto" aria-label="Vídeo de abertura: um pedido chega, a loja prepara e o entregador do Mais Delivery leva"></video><button id="skip">Pular vídeo</button><div id="bar"></div></div>
+<script>
+{ // toca na chegada; quem usa "reduzir movimento" ou chega por um atalho vai direto ao site
+ const f=document.getElementById('film'),v=f.querySelector('video'),R=document.documentElement;let end;
+ const close=()=>{if(end)return;end=1;window.filmOn=false;f.classList.add('out');R.classList.remove('lock');dispatchEvent(new Event('filmend'));setTimeout(()=>{f.hidden=true;v.pause()},650)};
+ window.playFilm=()=>{end=0;window.filmOn=true;f.hidden=false;f.classList.remove('out');R.classList.add('lock');
+  const tall=innerHeight>innerWidth,n=tall?'abertura-celular':'abertura';if(!v.src.includes(n+'.mp4')){v.poster='img/'+n+'.webp';v.src=n+'.mp4'}
+  v.muted=true;v.currentTime=0;v.play()?.catch(()=>close());
+  const t0=Date.now(),w=setInterval(()=>{if(end)clearInterval(w);else if(v.currentTime<.1&&Date.now()-t0>9000)close()},500)};
+ v.onended=close;v.onerror=close;document.getElementById('skip').onclick=close;
+ addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ v.ontimeupdate=()=>document.getElementById('bar').style.transform=`scaleX(${v.currentTime/(v.duration||11)})`;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!location.hash){history.scrollRestoration='manual';playFilm()}
+}
+</script>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+header{position:absolute;z-index:4;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px max(4vw,20px,calc((100vw - 1320px)/2 + 4vw));transition:background .3s,padding .3s}
+header .b{min-height:46px;padding:0 20px;font-size:16px;align-self:center}
+@media(min-width:861px){header{position:fixed}header::before{content:"";position:absolute;inset:0;z-index:-1;background:#3d040bc7;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid #ffffff1f;opacity:0;transition:opacity .3s}header.on::before{opacity:1}header.on{padding-block:10px}header img{transition:width .3s}header.on img{width:92px}html{scroll-padding-top:60px}nav a.on{color:var(--yel)}}
+header img{display:block;width:clamp(104px,10vw,150px);height:auto}
+nav{display:flex;gap:4px}nav a{padding:12px 14px;font-weight:700;text-decoration:none;border-radius:12px}nav a:hover{background:#ffffff1f}
+nav{margin-left:auto}@media(max-width:860px){nav,header .b{display:none}header img{width:112px}}
+#inicio{background:#5a0710}
+#inicio .sub{font-size:21px;line-height:1.5;max-width:29em;margin-bottom:28px}#inicio h1,#inicio .sub,#inicio .tr{text-shadow:0 1px 18px #3a0309a6}
+#inicio .tr{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:44px;padding-top:22px;border-top:1px solid #ffffff40}
+#inicio .tr b{display:block;font:800 26px/1.1 "DM Sans",sans-serif;letter-spacing:-.02em}#inicio .tr span{font-size:16px}
+@media(min-width:861px){#inicio .in.half>.pn>*{width:min(620px,50%)}}
+@media(max-width:860px){#inicio .in{padding-top:52svh}#inicio .pn{padding-top:6px;padding-bottom:48px}#inicio h1{margin-bottom:14px}#inicio .sub{font-size:17px}#inicio .tr{margin-top:26px;justify-content:space-between;gap:14px}#inicio .tr b{font-size:22px}#inicio .tr span{font-size:14px}#inicio .row{display:grid;gap:12px}#inicio .row .b{width:100%!important;min-height:56px}}
+</style>
+<header><img src="img/logo.webp" width="590" height="371" alt="Mais Delivery"><nav aria-label="Seções"><a href="#loja">Sua loja</a><a href="#ganha">Vantagens</a><a href="#planos">Planos</a><a href="#entrar">Como entrar</a><a href="#duvidas">Dúvidas</a></nav><a class="b go" href="#contato">Quero ser parceiro</a></header>
+<main>
+<section id="inicio" data-set="hero" style="--bg:#5a0710"><div class="in half"><div class="pn">
+<h1>Venda mais com sua loja no Mais Delivery Iporá</h1>
+<p class="sub">Alcance novos clientes, receba pedidos em tempo real e pague comissão só quando vender. Sem mensalidade.</p>
+<div class="row"><a class="b go" href="#contato">Quero ser parceiro</a><button class="b glass" id="ver" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.2v13.600a1 1 0 0 0 1.500.86l11-6.800a1 1 0 0 0 0-1.700l-11-6.800A1 1 0 0 0 8 5.200Z" fill="currentColor"/></svg>Assistir ao vídeo</button></div>
+<div class="tr"><div><b>2 anos</b><span>em Iporá</span></div><div><b>150+</b><span>lojas vendendo</span></div><div><b>4,8 de 5</b><span>na App Store</span></div></div>
+</div></div></section>
+
+<style>
+#numeros dl{margin:0 0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+#numeros dl div:first-child{grid-column:1/-1}
+#numeros dt{font-weight:700}#numeros dd{margin:0}
+#numeros dd b{display:block;font:800 clamp(38px,4vw,58px)/1 "DM Sans",sans-serif;letter-spacing:-.02em;margin:2px 0 6px;white-space:nowrap}
+#numeros dl div:first-child b{color:var(--red);font-size:clamp(70px,9vw,132px)}
+</style>
+<section id="numeros" data-set="city" style="--bg:#fffaf2;--fg:#2a0509"><div class="in half"><div class="pn">
+<h2>Iporá já pede por aqui</h2>
+<dl><div><dt>mais de</dt><dd><b>10 mil</b>clientes só em Iporá</dd></div><div><dt>mais de</dt><dd><b>116 mil</b>pedidos em 12 meses</dd></div><div><dt>mais de</dt><dd><b>150</b>lojas vendendo no app</dd></div></dl>
+<p>No Brasil, o app tem nota 4,8 de 5 na <a href="https://apps.apple.com/br/app/mais-delivery-app/id1451845849">App Store</a>, com 53 mil avaliações.</p>
+<p class="small">Dados do Mais Delivery Iporá: pedidos concluídos de 30/12/2025 a 29/12/2026 e lojas com vendas em dezembro de 2026.</p>
+</div></div></section>
+
+<style>
+#marca .full{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#marca .f1{height:min(100vh,940px);overflow:hidden}#marca .f1 img{width:100%;height:112%;object-fit:cover;object-position:50% 30%;display:block;will-change:transform}
+#marca .tx{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;gap:34px;padding:80px max(4vw,20px,calc((100vw - 1320px)/2 + 4vw)) 80px clamp(28px,6vw,96px)}
+#marca h2{margin-bottom:16px}#marca p{max-width:34em;margin:0;font-size:19px}
+#marca .f2{perspective:1100px}#marca .f2 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 42%;border-radius:18px;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+@media(max-width:860px){#marca .full{grid-template-columns:minmax(0,1fr)}#marca .f1{height:96vw}#marca .tx{padding:36px 20px 64px;gap:26px}#marca p{font-size:17px}}
+</style>
+<section id="marca" style="--bg:#5a0710"><div class="full">
+<div class="f1"><img src="img/fachada.webp" width="1100" height="1501" loading="lazy" alt="Fachada do Mais Delivery em Iporá, com uma moto na frente"></div>
+<div class="tx"><div><h2>Uma equipe de Iporá, ao lado do comércio local</h2><p>Você fala com a equipe de Iporá, que conhece o comércio da cidade.</p></div>
+<div class="f2"><img src="img/bag.webp" width="1000" height="1000" loading="lazy" alt="Bag de entrega do Mais Delivery ao lado de um celular com o app"></div></div>
+</div></section>
+
+<style>
+#loja label{display:block;font-weight:700;margin-bottom:8px}
+#nome{width:100%;min-height:60px;border:0;border-radius:16px;padding:0 20px;font:800 21px "DM Sans",sans-serif;color:var(--ink);background:#fff;margin-bottom:24px}
+#nome::placeholder{color:#7d5a5c}
+#tipos{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px;border:0;padding:0}
+#tipos legend{font-weight:700;padding:0;margin-bottom:10px}
+#tipos button{min-height:46px;padding:0 17px;border-radius:23px;border:0;background:#8e0d14;color:#fff;font:700 16px "DM Sans",sans-serif;cursor:pointer}
+#tipos button[aria-pressed=true]{background:#fff;color:var(--red)}
+</style>
+<section id="loja" data-set="shop" style="--bg:#c4151c"><div class="in half"><div class="pn">
+<h2>Tem lugar para todo tipo de comércio</h2>
+<div><label for="nome">Escreva o nome da sua loja</label><input id="nome" maxlength="24" placeholder="Nome da loja" autocomplete="off"></div>
+<fieldset id="tipos"><legend>O que você vende?</legend></fieldset>
+<a class="b go" href="#contato">Cadastrar esta loja</a>
+</div></div></section>
+
+<style>
+#parceiros ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+#parceiros button{width:100%;text-align:left;min-height:54px;padding:8px 0;background:none;border:0;border-bottom:1px solid #e2cfb2;color:inherit;font:700 17px/1.25 "DM Sans",sans-serif;cursor:pointer}
+#parceiros button:hover{color:var(--red)}
+</style>
+<section id="parceiros" data-set="medals" style="--bg:#ffffff;--fg:#2a0509"><div class="in half"><div class="pn">
+<h2>Quem já vende com a gente</h2><ul></ul>
+</div></div></section>
+
+<style>
+#ganha{--ck:var(--yel)}
+#ganha .in{padding-bottom:110px}
+#ganha li button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #ffffff38;color:inherit;font:inherit;padding:15px 0;cursor:pointer}
+#ganha li h3{transition:color .2s}
+#ganha li p{display:grid;margin:4px 0 0;font-size:16px;color:#ffe3d0}
+#ganha [aria-pressed=true] h3{color:var(--yel)}
+@media(max-width:860px){#ganha .in{padding-bottom:0}}
+</style>
+<section id="ganha" data-set="phone" style="--bg:#5a0710"><div class="in half"><div class="pn">
+<h2>O que sua loja ganha no app</h2><ul></ul><p class="small" style="margin:14px 0 0">Telas ilustrativas.</p>
+</div></div></section>
+
+<style>
+#sw{display:grid;grid-template-columns:1fr 1fr;background:#f0d9b4;border-radius:18px;padding:6px;margin-bottom:24px}
+#sw button{min-height:52px;border:0;border-radius:13px;background:none;color:var(--ink);font:700 17px/1.15 "DM Sans",sans-serif;cursor:pointer}
+#sw button[aria-pressed=true]{background:var(--red);color:#fff}
+@media(max-width:860px){#sw button{font-size:15px;padding:0 4px}}
+#pct{font:800 clamp(96px,12vw,176px)/.86 "DM Sans",sans-serif;letter-spacing:-.04em;color:var(--red);margin-bottom:10px}
+#planos .pn>p{margin-bottom:12px}
+#calc{margin:24px 0 0;padding:20px 22px;border-radius:20px;background:#fff}
+#calc label{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+#calc output{font:800 20px "DM Sans",sans-serif;white-space:nowrap}
+#calc input{width:100%;height:44px;accent-color:var(--red);margin:2px 0}
+#calc dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}#calc dd{margin:0;font:800 clamp(22px,2.2vw,30px)/1.1 "DM Sans",sans-serif;white-space:nowrap}
+</style>
+<section id="planos" data-set="coins" style="--bg:#fffaf2;--fg:#2a0509"><div class="in half"><div class="pn">
+<h2>Plano com entrega: comissão só quando você vender</h2>
+<div id="sw" role="group" aria-label="Plano"><button aria-pressed="false" data-p="17">Sem exclusividade</button><button aria-pressed="true" data-p="15">Com exclusividade</button></div>
+<div id="pct">15%</div>
+<p><b>de comissão sobre o valor dos produtos.</b> <span id="ex"></span></p>
+<p id="who"></p>
+<ul class="ck" id="inc"></ul>
+<div id="calc"><label for="val">Vendas em produtos <output id="vo" for="val"></output></label><input id="val" type="range" min="500" max="20000" step="100" value="3000"><dl><div><dt>Comissão</dt><dd id="vc"></dd></div><div><dt>Fica com a loja</dt><dd id="vl"></dd></div></dl></div>
+</div></div></section>
+
+<style>
+#regras{--bg:#ffffff;--fg:#2a0509}#r2{color:#fff}
+#regras .full{position:relative;max-width:1320px;margin:auto;padding:100px max(4vw,20px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:56px 40px}
+#regras h2{font-size:clamp(30px,3.3vw,46px)}
+#r1{grid-column:1/8}#r2{grid-column:8/-1;background:var(--deep);border-radius:28px;padding:34px;align-self:start}#r3{grid-column:1/-1;background:var(--yel);color:var(--ink);border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;align-items:center}
+#r3 p,#r3 h2{margin-bottom:0}#r3 h2{margin-bottom:12px}
+#r1 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;margin:0 0 20px;}
+#r2 h2{font-size:28px}#r2 .pr{font:800 clamp(48px,5vw,72px)/1 "DM Sans",sans-serif;letter-spacing:-.03em;color:var(--yel);margin:0 0 6px;white-space:nowrap}
+#r2 ul{--ck:var(--yel);margin-top:18px;padding-top:14px;border-top:1px solid #ffffff38;font-weight:700}
+#r3 li{font:800 19px "DM Sans",sans-serif;padding:13px 0;border-top:2px solid #2a050933}#r3 li:first-child{border:0}
+@media(max-width:860px){#regras .full{padding:64px 20px;gap:36px;grid-template-columns:minmax(0,1fr)}#r3{grid-column:1/-1}#r1,#r2{grid-column:1/-1}#r3{grid-template-columns:1fr}#r2,#r3{padding:26px 22px}}
+</style>
+<section id="regras"><div class="full">
+<div id="r1"><h2>Ao firmar parceria com outro app de delivery, a exclusividade acaba</h2>
+<p>A regra também vale para sistema próprio de delivery, e o encerramento é automático. A loja continua no Mais Delivery como parceira não exclusiva, e a comissão passa de <b>15% para 17%</b>. Ela deixa de participar de:</p>
+<ul class="ck"><li>Cupons exclusivos</li><li>Cashback</li><li>Sorteios</li><li>Promoções exclusivas</li><li>Maior destaque no app</li><li>Artes e campanhas sem custo</li></ul>
+<p><b>A exclusividade não é obrigatória. A escolha é sempre do parceiro.</b></p></div>
+<div id="r2"><h2>Taxa de adesão 2027</h2><p class="pr">R$ 59,90</p><p><b>Pagamento único</b></p><p>O cadastro da loja começa de <b>3 a 5 dias corridos</b> após o pagamento.</p><p style="margin:0">Se a loja sair do app, o valor da adesão não é devolvido.</p><ul class="ck"><li>Sem mensalidade</li><li>Sem fidelidade</li></ul></div>
+<div id="r3"><div><h2>Atenção aos pedidos cancelados</h2><p>Há uma taxa de <b>R$ 5 por pedido</b> quando o cancelamento acontece por um destes motivos:</p></div><ul><li>Falta de atendimento</li><li>Falta de produto</li><li>Tempo de preparo excedido</li></ul></div>
+</div></section>
+
+<style>
+#entrar ol{list-style:none;margin:0;padding:0}
+#entrar li{display:grid;grid-template-columns:54px 1fr;gap:4px 18px;padding:16px 0;border-top:1px solid #ffffff38;transition:opacity .3s}
+#entrar li::before{content:attr(data-n);grid-row:1/3;width:54px;height:54px;border-radius:50%;background:#8f0a20;color:#fff;display:grid;place-items:center;font:800 24px "DM Sans",sans-serif;transition:background .3s}
+#entrar li.on::before{background:var(--yel);color:var(--ink)}
+#entrar li p{margin:0}
+@media(min-width:861px){#entrar .in{min-height:135vh}}
+</style>
+<section id="entrar" data-set="road" style="--bg:#C8102E"><div class="in half"><div class="pn">
+<h2>Como entrar no app</h2>
+<ol><li data-n="1"><h3>Fale com a gente</h3><p>Tire suas dúvidas e conheça as condições.</p></li><li data-n="2"><h3>Pague a adesão e envie os dados</h3><p>Mande as informações e o cardápio da loja.</p></li><li data-n="3"><h3>Acompanhe o cadastro</h3><p>Começamos de 3 a 5 dias corridos após o pagamento. Depois, você revisa preços, fotos e horários.</p></li><li data-n="4"><h3>Comece a vender</h3><p>A loja entra no ar e divulgamos a parceria.</p></li></ol>
+</div></div></section>
+
+<style>
+#separar label{display:flex;align-items:center;gap:14px;min-height:52px;font-weight:700;cursor:pointer;border-top:1px solid #e2cfb2}
+#separar input{appearance:none;width:28px;height:28px;flex:none;margin:0;border-radius:9px;border:3px solid var(--red);background:#fff;cursor:pointer}
+#separar input:checked{background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/22px no-repeat}
+#separar output{display:block;margin-top:18px;font:800 20px/1.3 "DM Sans",sans-serif;color:var(--red)}
+</style>
+<section id="separar" data-set="bag" style="--bg:#fffaf2;--fg:#2a0509"><div class="in half"><div class="pn">
+<h2>O que separar para o cadastro</h2><p>Marque o que você já tem e encha a bag.</p><div id="itens"></div><output id="falta"></output>
+</div></div></section>
+
+<style>
+#duvidas .full{position:relative;max-width:1320px;margin:auto;padding:100px max(4vw,20px);display:grid;grid-template-columns:4fr 7fr;gap:32px 60px}
+#duvidas h2{position:sticky;top:60px;align-self:start}
+details{border-top:1px solid #e6d9c6}details:last-child{border-bottom:1px solid #e6d9c6}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:66px;padding:12px 0;font:800 20px/1.25 "DM Sans",sans-serif;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border:solid var(--red);border-width:0 4px 4px 0;rotate:45deg;translate:0 -3px;transition:rotate .25s;margin-right:6px}
+details[open] summary::after{rotate:225deg;translate:0 3px}
+details p{max-width:62ch}
+@media(max-width:860px){#duvidas .full{grid-template-columns:1fr;padding:64px 20px}#duvidas h2{position:static}}
+</style>
+<section id="duvidas" style="--bg:#ffffff;--fg:#2a0509"><div class="full"><h2>Perguntas frequentes</h2><div id="faq"></div></div></section>
+
+<style>
+@media(max-width:860px){#contato .in{padding-top:46svh}}
+#contato h2{margin-bottom:12px}#contato .pn>p{margin-bottom:22px}
+#cad{background:#fff;color:var(--ink);border-radius:20px;padding:26px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;box-shadow:0 24px 60px #1c020666}
+#cad>*{grid-column:1/-1}#cad .h{grid-column:auto}
+#cad label{display:block;font-weight:700;font-size:16px;margin-bottom:6px}
+#cad input{width:100%;height:54px;border:1.5px solid #cbb3a8;border-radius:12px;padding:0 16px;font:500 17px "DM Sans",sans-serif;color:var(--ink);background:#fffdf9;transition:border-color .2s,box-shadow .2s}
+#cad input::placeholder{color:#8a6f6c}#cad input:focus{outline:0;border-color:var(--red);box-shadow:0 0 0 4px #c4151c24}
+#cad [aria-invalid=true]{border-color:var(--red);background:#fff3f1}
+#cad .er{color:#b00f17;font-weight:700;font-size:15px;margin:6px 0 0}#cad .er:empty{display:none}
+#cad .b{width:100%!important;min-height:58px;background:var(--red);color:#fff;gap:10px}#cad .b:hover{background:#dc2129}#cad .b:active{background:#a80f16}
+#cad .nt{font-size:15px;margin:0;color:#5f4340}#ok[hidden]{display:none}#ok{background:#fff3dc;border-radius:12px;padding:14px 16px;font-size:16px}#ok b{display:block}#ok a{font-weight:700;color:#a80f16}
+#contato .ct{display:flex;flex-wrap:wrap;gap:6px 26px;margin:22px 0 0}#contato .ct a{font-weight:700;padding:8px 0;text-underline-offset:4px}#contato .ct span{padding:8px 0}
+@media(max-width:480px){#cad{padding:20px}#cad .h{grid-column:1/-1}}
+@media(min-width:861px){#contato .in{padding-block:96px 60px}}
+</style>
+<section id="contato" data-set="final" style="--bg:#5a0710"><div class="in half"><div class="pn">
+<h2>Cadastre sua loja no Mais Delivery Iporá</h2><p>Preencha e fale direto com a central de atendimento.</p>
+<form id="cad" novalidate>
+<div><label for="c-loja">Nome da loja</label><input id="c-loja" name="loja" maxlength="40" autocomplete="organization" enterkeyhint="next" aria-describedby="e-loja"><p class="er" id="e-loja"></p></div>
+<div class="h"><label for="c-resp">Nome do responsável</label><input id="c-resp" name="responsavel" maxlength="60" autocomplete="name" enterkeyhint="next" aria-describedby="e-resp"><p class="er" id="e-resp"></p></div>
+<div class="h"><label for="c-zap">WhatsApp</label><input id="c-zap" name="whatsapp" type="tel" inputmode="numeric" maxlength="16" placeholder="(64) 90000-0000" autocomplete="tel-national" enterkeyhint="send" aria-describedby="e-zap"><p class="er" id="e-zap"></p></div>
+<a class="b" id="c-env" role="button" href="https://wa.me/5564993215065" target="_blank" rel="noopener">Enviar cadastro</a>
+<p class="nt">O envio abre o WhatsApp da central com seus dados já escritos.</p>
+<div id="ok" role="status" hidden><b>Falta só um toque.</b>Confira a mensagem no WhatsApp e toque em enviar. Não abriu? <a id="ok-l" href="https://wa.me/5564993215065" target="_blank" rel="noopener">Abrir de novo</a> ou chame no <span style="white-space:nowrap">(64) 99321-5065</span>.</div>
+</form>
+<div class="ct"><a class="wa" href="https://wa.me/5564993215065">(64) 99321-5065</a><a href="https://www.instagram.com/maisdelivery.ipora/">@maisdelivery.ipora</a><span>Iporá, Goiás</span></div>
+<p class="small" style="margin:8px 0 0">Pedidos e avisos da cena são exemplos.</p>
+</div></div></section>
+</main>
+<footer>Mais Delivery Iporá. Aqui, o seu pedido é uma ordem.</footer>
+<style>
+/* apresentação em 3D, em tela cheia */
+.touring #gl{z-index:30}
+#tour{position:fixed;inset:0;z-index:31;color:#fff;display:flex;flex-direction:column;justify-content:flex-end}#tour[hidden]{display:none}
+#t-drag{position:absolute;inset:0;touch-action:none;cursor:grab}#t-drag:active{cursor:grabbing}
+#t-fade{position:absolute;inset:0;background:#3a0814;pointer-events:none}
+#tour::before{content:"";position:absolute;inset:auto 0 0;height:min(56%,460px);background:linear-gradient(transparent,#2a0509b8 55%,#2a0509f2);pointer-events:none}
+.t-top{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:16px max(3vw,16px);pointer-events:none;background:linear-gradient(#2a0509a6,transparent)}.t-top img{width:clamp(84px,8vw,112px);height:auto}.t-top>*{pointer-events:auto}
+.t-i{width:50px;height:50px;border-radius:50%;border:1.5px solid #ffffff80;background:#2a050999;color:#fff;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}.t-i:hover{background:#2a0509}
+.t-ui{position:relative;width:min(1180px,100%);margin:0 auto;padding:0 max(3vw,16px) max(18px,env(safe-area-inset-bottom));pointer-events:none}.t-ui button,.t-ui input{pointer-events:auto}
+#t-cap{text-align:center;margin-bottom:22px;text-shadow:0 2px 18px #2a0509}#t-cap b{display:block;font-size:clamp(28px,4vw,54px);font-weight:800;line-height:1.06;letter-spacing:-.03em;text-wrap:balance}#t-cap span{display:block;font-size:clamp(17px,1.6vw,21px);line-height:1.4;margin-top:8px;text-wrap:balance}
+#t-cap.on b,#t-cap.on span{animation:tc .7s cubic-bezier(.16,1,.3,1) both}#t-cap.on span{animation-delay:.14s}@keyframes tc{from{opacity:0;transform:translateY(24px)}}
+.t-c{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center}
+#t-play{background:var(--yel);color:var(--ink);border:0}#t-play:hover{background:#ffc45c}#t-play .pa,#t-play.on .pl{display:none}#t-play.on .pa{display:block}
+#t-time{font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#t-bar{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0;background:none;cursor:pointer;display:block}
+#t-bar::-webkit-slider-runnable-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--yel) var(--p,0%),#ffffff47 var(--p,0%))}#t-bar::-moz-range-track{height:7px;border-radius:4px;background:linear-gradient(90deg,var(--yel) var(--p,0%),#ffffff47 var(--p,0%))}
+#t-bar::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:#fff;margin-top:-6px;box-shadow:0 2px 8px #0008}#t-bar::-moz-range-thumb{width:19px;height:19px;border:0;border-radius:50%;background:#fff}
+#t-ch{position:relative;height:36px}#t-ch button{position:absolute;top:0;height:36px;background:none;border:0;border-left:2px solid #ffffff59;color:#fff;text-align:left;padding:0 0 0 9px;font:700 15px "DM Sans",sans-serif;cursor:pointer;white-space:nowrap}#t-ch [aria-current]{color:var(--yel);border-color:var(--yel)}
+.t-h{position:absolute;left:50%;top:84px;translate:-50% 0;background:#2a0509b3;border-radius:22px;padding:9px 18px;font-weight:700;font-size:15px;white-space:nowrap;pointer-events:none;transition:opacity .5s}.dr .t-h,.late .t-h{opacity:0}
+#t-end{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:20px;background:#3a0814d9;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}.end #t-end{opacity:1;visibility:visible}#t-end h2{margin:0;max-width:13em}#t-end p{font-size:19px;max-width:30em;margin:0 0 8px}#t-end .b{align-self:center}.end #t-cap{visibility:hidden}.end .t-h{opacity:0}
+@media(max-width:700px){#t-ch{display:none}.t-h{top:76px;font-size:14px}#t-cap{margin-bottom:14px}.t-c{gap:12px}#t-end .b{width:100%!important}}
+@media(max-height:480px){.t-h{display:none}#t-cap{margin-bottom:6px}#t-ch{display:none}}
+</style>
+<div id="tour" role="dialog" aria-modal="true" aria-label="Apresentação: como funciona o Mais Delivery" hidden>
+<div id="t-drag"></div><div id="t-fade"></div><div class="t-h">Arraste para olhar em volta</div>
+<div class="t-ui"><div id="t-cap"><b></b><span></span></div>
+<div class="t-c"><button class="t-i" id="t-play" type="button" aria-label="Pausar"><svg class="pl" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7Z" fill="currentColor"/></svg><svg class="pa" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M7 5h3.500v14H7zM13.500 5H17v14h-3.500z" fill="currentColor"/></svg></button><div><input id="t-bar" type="range" min="0" step="0.05" value="0" aria-label="Tempo da apresentação"><div id="t-ch"></div></div><span id="t-time"></span></div></div>
+<div id="t-end" inert><h2>Agora falta a sua loja</h2><p>Sem mensalidade. Você paga comissão só quando vender.</p><button class="b" id="t-go" type="button">Cadastrar minha loja</button><button class="lnk" id="t-re" type="button">Ver de novo</button></div>
+<div class="t-top"><img src="img/logo.webp" width="590" height="371" alt="Mais Delivery"><button class="t-i" id="t-x" type="button" aria-label="Fechar apresentação"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+</div>
+<a id="fix" class="b go" href="#contato">Quero ser parceiro</a>
+
+<script>
+{ // textos e interações que funcionam mesmo sem o 3D
+ const $=s=>document.querySelector(s),S=window.site={type:0,name:'',plan:15,benefit:0,items:[],on:{}};
+ const fire=(k,...a)=>S.on[k]?.(...a);
+ const TIPOS=['Restaurantes','Lanchonetes','Pizzarias','Hamburguerias','Açaí','Marmitas','Mercados','Bebidas','Farmácias','Pet shops','Gás','Outras lojas da cidade'];
+ const links=()=>{const m='Oi! Quero cadastrar minha loja no Mais Delivery Iporá.'+(S.name?`\nNome da loja: ${S.name}`:'')+(S.typed?`\nTipo: ${TIPOS[S.type]}`:'');
+  document.querySelectorAll('.wa').forEach(a=>a.href='https://wa.me/5564993215065?text='+encodeURIComponent(m))};links();
+ const press=(l,i)=>l.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ const tb=TIPOS.map((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{S.type=i;S.typed=1;press(tb,i);links();fire('type',i)};$('#tipos').append(b);return b});press(tb,0);
+ $('#nome').oninput=e=>{S.name=e.target.value.trim();links();fire('name',S.name)};
+ ['Restaurante da Tianinha','Karmem Noleto Doceria','Sabor do Trigo','Pamonharia Tradição','La Casa de Pastel','Milky Moo','Eskimó','Doce Limão'].forEach((n,i)=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>fire('medal',i);b.onpointerenter=e=>{if(e.pointerType==='mouse')fire('medal',i)};l.append(b);$('#parceiros ul').append(l)});
+ const ben=[['Controle pelo celular ou computador','Altere preços, fotos, estoque, dias e horários quando precisar.'],['Pedidos em tempo real','Cada pedido chega com notificação e todos os detalhes. Você prepara, e a entrega é com a gente.'],['Entregadores parceiros','No plano com entrega, os entregadores do Mais Delivery levam o pedido até o cliente.'],['Divulgação da sua marca','Sua loja aparece em redes sociais, ações com influenciadores e campanhas.'],['Pagamento online','O cliente pode pagar direto na plataforma.'],['Dinheiro toda segunda-feira','O pagamento das suas vendas é feito por Pix, toda semana.'],['Relatórios completos','Acompanhe vendas, faturamento e desempenho no portal do parceiro.'],['Atendimento de perto','Você fala com a equipe de Iporá, que conhece o comércio da cidade.']];
+ $('#ganha ul').innerHTML=ben.map(b=>`<li><button type="button"><h3>${b[0]}</h3><p>${b[1]}</p></button></li>`).join('');
+ const bb=[...document.querySelectorAll('#ganha li button')],setB=i=>{if(i===S.benefit&&bb[i].ariaPressed==='true')return;S.benefit=i;press(bb,i);fire('benefit',i)};
+ bb.forEach((b,i)=>{b.onclick=()=>{S.hold=Date.now();setB(i)}});setB(0);
+ S.scrollBenefit=()=>{if(Date.now()-(S.hold||0)<1500)return;const y=innerHeight*(innerWidth>860?.5:.7);let k=0,d=1e9;bb.forEach((b,i)=>{const r=b.getBoundingClientRect(),e=Math.abs((r.top+r.bottom)/2-y);if(e<d){d=e;k=i}});setB(k)};
+ const P={17:['Em R$ 100 de produtos vendidos, a comissão é de R$ 17.','Para quem quer liberdade para vender também em outros apps.',['Divulgação básica no Instagram','Divulgação básica no marketplace do app']],15:['Em R$ 100 de produtos vendidos, a comissão é de R$ 15.','Para quem não trabalha com outros apps de vendas.',['Comissão mais baixa','Maior divulgação no Instagram','Maior visibilidade no marketplace do app','Cashback e Indique e Ganhe no app','Cupons de desconto exclusivos','Sorteios e ações com brindes','Promoções, campanhas e eventos exclusivos','Artes e campanhas de marketing sem custo adicional','Mais suporte e parceria estratégica com a franquia']]};
+ const br=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+ const calc=()=>{const v=+$('#val').value,c=v*S.plan/100;$('#vo').textContent=br(v);$('#vc').textContent=br(c);$('#vl').textContent=br(v-c)};
+ const pb=[...document.querySelectorAll('#sw button')],plan=p=>{S.plan=p;pb.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.p===p));$('#pct').textContent=p+'%';$('#ex').textContent=P[p][0];$('#who').textContent=P[p][1];$('#inc').innerHTML=P[p][2].map(x=>`<li>${x}</li>`).join('');calc();fire('plan',p)};
+ pb.forEach(b=>b.onclick=()=>plan(+b.dataset.p));$('#val').oninput=calc;plan(15);
+ const it=['Nome e endereço da loja','WhatsApp de atendimento','Dias e horários de funcionamento','Logo em boa qualidade','Cardápio com preços atualizados','Fotos dos produtos, se tiver','Formas de pagamento aceitas','Bairros atendidos'];
+ try{S.items=JSON.parse(localStorage.getItem('itens')||'[]').filter(i=>i>=0&&i<8)}catch{}
+ const left=()=>{const n=8-S.items.length;$('#falta').textContent=n===8?'':n?`${n===1?'Falta':'Faltam'} ${n} ${n===1?'item':'itens'}.`:'Tudo pronto. Pode chamar a gente!'};
+ it.forEach((t,i)=>{const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.id='item-'+i;c.checked=S.items.includes(i);c.onchange=()=>{S.items=S.items.filter(x=>x!==i);if(c.checked)S.items.push(i);try{localStorage.setItem('itens',JSON.stringify(S.items))}catch{}left();fire('item',i,c.checked)};l.append(c,t);$('#itens').append(l)});left();
+ $('#faq').innerHTML=[['Quando recebo o dinheiro das vendas?','<b>Toda segunda-feira, por Pix.</b> É um meio rápido, fácil e seguro.'],['Tem mensalidade?','Não. Há a adesão de R$ 59,90, paga uma única vez, e a comissão quando você vende.'],['A comissão é cobrada sobre o quê?','Somente sobre o valor dos produtos. A taxa de entrega não entra na conta.'],['Quem paga a entrega?','O cliente paga a taxa de entrega no pedido.'],['Posso usar meu próprio entregador?','Não. As entregas são feitas pelos entregadores parceiros do app.'],['Preciso ter CNPJ?','Não é obrigatório para se cadastrar. A emissão de nota fiscal fica por conta da loja.'],['Por onde recebo os pedidos?','Pelo painel gerencial da sua loja, criado depois que o cadastro fica pronto.'],['Preciso ser parceiro exclusivo?','Não. A escolha é sua, e você pode vender em outros apps no plano sem exclusividade.'],['Posso sair quando quiser?','Sim, não há fidelidade. Só o valor da adesão não é devolvido.']].map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+ const fx=()=>{const c=$('#contato').getBoundingClientRect();const k=$('#loja .go').getBoundingClientRect();$('#fix').classList.toggle('on',scrollY>innerHeight*.9&&c.top>innerHeight*.7&&!(k.top<innerHeight+60&&k.bottom>0))};addEventListener('scroll',fx,{passive:true});fx();
+ // apresentação em 3D; se o aparelho não tiver 3D, toca o vídeo de abertura
+ $('#ver').onclick=()=>{if(window.openTour)openTour();else{window.tourWait=1;setTimeout(()=>{if(window.tourWait){window.tourWait=0;playFilm()}},6000)}};
+ // cadastro rápido
+ const F={loja:$('#c-loja'),resp:$('#c-resp'),zap:$('#c-zap')},env=$('#c-env');
+ window.goForm=()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,c=$('#cad'),phone=innerWidth<861,y=$('#contato').getBoundingClientRect().top+scrollY+c.offsetTop;
+  scrollTo({top:phone?y-Math.round(innerHeight*.46)-18:$('#contato').getBoundingClientRect().top+scrollY,behavior:calm?'auto':'smooth'});document.querySelectorAll('#contato .rv').forEach(e=>e.classList.add('in2'));
+  if(matchMedia('(pointer:fine)').matches){let k=0,l=-1;const w=setInterval(()=>{if(scrollY===l&&++k>1||k>60){clearInterval(w);(F.loja.value?F.resp:F.loja).focus({preventScroll:true})}l=scrollY},120)}};
+ document.querySelectorAll('.go').forEach(a=>a.onclick=e=>{e.preventDefault();goForm()});
+ const dig=()=>{let d=F.zap.value.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);return d.slice(0,11)};
+ const mask=()=>{const d=dig();F.zap.value=d.length<3?d:d.length<7?`(${d.slice(0,2)}) ${d.slice(2)}`:`(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`};
+ const bad={loja:()=>F.loja.value.trim().length<2&&'Escreva o nome da loja.',resp:()=>F.resp.value.trim().length<2&&'Escreva seu nome.',zap:()=>!/^[1-9]{2}(9\d{8}|[2-5]\d{7})$/.test(dig())&&'Digite o número com DDD.'};
+ const chk=k=>{const m=bad[k]()||'';F[k].setAttribute('aria-invalid',!!m);$('#e-'+k).textContent=m;return !m};
+ const msg=()=>{env.href=$('#ok-l').href='https://wa.me/5564993215065?text='+encodeURIComponent(`Oi! Quero cadastrar minha loja no Mais Delivery Iporá.\nNome da loja: ${F.loja.value.trim()}\nResponsável: ${F.resp.value.trim()}\nWhatsApp: ${F.zap.value}`+(S.typed?`\nTipo: ${TIPOS[S.type]}`:''))};
+ F.loja.oninput=()=>{S.name=F.loja.value.trim();$('#nome').value=F.loja.value.slice(0,24);links();fire('name',S.name)};
+ const n0=$('#nome').oninput;$('#nome').oninput=e=>{n0(e);F.loja.value=e.target.value};
+ F.zap.oninput=e=>{if(!e.inputType?.startsWith('delete'))mask()};
+ for(const k in F)F[k].addEventListener('input',()=>{$('#ok').hidden=true;if(F[k].getAttribute('aria-invalid')==='true')chk(k)}),F[k].addEventListener('blur',()=>{if(k==='zap')mask();if(F[k].value)chk(k)});
+ env.onclick=e=>{mask();const r=Object.keys(F).filter(k=>!chk(k));if(r.length){e.preventDefault();F[r[0]].focus();return}msg();$('#ok').hidden=false;$('#ok').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ env.onkeydown=e=>{if(e.key===' '){e.preventDefault();env.click()}};
+ $('#cad').onsubmit=e=>{e.preventDefault();env.click()};
+ $('#cad').onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const l=Object.values(F),i=l.indexOf(e.target);i<2?l[i+1].focus():env.click()}};
+ // entrada dos textos e contagem dos números
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||window.filmOn&&e.target.closest('#inicio'))return;io.unobserve(e.target);e.target.classList.add('in2');e.target.querySelectorAll('dd b').forEach(count)}),{rootMargin:'0px 0px -7% 0px'});
+  const count=b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m)return;const n=+m[1],t0=performance.now(),f=t=>{const u=Math.min(1,(t-t0)/1500);b.textContent=Math.round(n*(1-(1-u)**4))+m[2];if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const els=[];document.querySelectorAll('.pn').forEach(p=>[...p.children].forEach((e,i)=>{e.style.setProperty('--i',Math.min(i,5));els.push(e)}));document.querySelectorAll('#marca .tx>*,#regras .full>*,#duvidas .full>h2,#duvidas details').forEach((e,i)=>{e.style.setProperty('--i',i%3);els.push(e)});
+  els.forEach(e=>{e.classList.add('rv');io.observe(e)});
+  addEventListener('filmend',()=>document.querySelectorAll('#inicio .rv').forEach(e=>e.classList.add('in2')))}
+ // cabeçalho, seção ativa e movimento das fotos
+ const H=$('header'),nv=[...document.querySelectorAll('nav a')],f1=$('#marca .f1 img'),f2=$('#marca .f2'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const hd=()=>{H.classList.toggle('on',scrollY>60);let k=null;nv.forEach(a=>{if($(a.hash).getBoundingClientRect().top<innerHeight*.45)k=a});nv.forEach(a=>a.classList.toggle('on',a===k));
+  const b=f1.parentNode.getBoundingClientRect();if(!calm&&b.bottom>0&&b.top<innerHeight)f1.style.transform=`translateY(${-Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)))*10.5}%)`};
+ addEventListener('scroll',hd,{passive:true});hd();
+ if(!calm){f2.onpointermove=e=>{const b=f2.getBoundingClientRect();f2.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*14+'deg');f2.style.setProperty('--rx',-((e.clientY-b.top)/b.height-.5)*10+'deg')};f2.onpointerleave=()=>{f2.style.setProperty('--ry','0deg');f2.style.setProperty('--rx','0deg')}}
+}
+</script>
+<script type="module" src="site.js"></script>
+<script type="module">/* repõe o que a pessoa digitou se a página for atualizada com ela aberta */
+const h=self.claude?.hot,$=i=>document.getElementById(i),ids=['c-loja','c-resp','c-zap'];h?.snapshot(()=>({v:ids.map(i=>$(i).value)}));h?.ready(d=>d.v?.forEach((v,i)=>{if(v){$(ids[i]).value=v;$(ids[i]).dispatchEvent(new Event('input',{bubbles:true}))}}))</script>
+</body>
+</html>
